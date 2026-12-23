@@ -1,0 +1,6 @@
+{
+  "name": "GasoLab — Interpretador de Gasometria Arterial",
+  "description": "Interpretador clínico e educacional de gasometria arterial baseado em evidências recentes (Kassirer-Bleich, Fórmula de Winter, Regras de Boston, Anion Gap corrigido por Figge, Razão Delta, Gradiente A-a e Definição Global de SDRA 2024).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
