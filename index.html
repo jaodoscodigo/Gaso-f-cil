@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      try {
+        const t = localStorage.getItem("gasolab_theme");
+        if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
     <title>GasoLab — Interpretador de Gasometria Arterial</title>
     <meta
       name="description"
@@ -22,7 +29,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#1E3A8A]">
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600/20">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

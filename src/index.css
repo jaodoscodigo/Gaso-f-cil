@@ -39,3 +39,32 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Modo escuro: redefine a paleta usada pelas classes do Tailwind */
+html.dark {
+  color-scheme: dark;
+  background-color: #0b1220;
+  color: #e8eef7;
+  --color-white: #131c2e;
+  --color-slate-50: #0b1220;
+  --color-slate-100: #1c273c;
+  --color-slate-200: #29364f;
+  --color-slate-300: #3d4c68;
+  --color-slate-400: #8493ac;
+  --color-slate-500: #9aa8bf;
+  --color-slate-600: #b4c0d3;
+  --color-slate-700: #cbd5e4;
+  --color-slate-800: #dbe3ef;
+  --color-slate-900: #e8eef7;
+  --color-slate-950: #f8fafc;
+  --color-blue-700: #7fb0ff;
+  --color-blue-800: #9cc2ff;
+  --color-blue-900: #bcd5ff;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-amber-700: #fbbf24;
+  --color-amber-900: #fde68a;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-900: #a7f3d0;
+  --color-sky-700: #7dd3fc;
+}

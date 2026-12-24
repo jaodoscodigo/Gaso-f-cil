@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Moon, Sun } from 'lucide-react';
 import { ABGInput, SavedCase } from './types/abg';
 import { CLINICAL_PRESETS, DEFAULT_INPUT } from './data/presets';
 import { generateClinicalReportText, interpretABG } from './utils/abgEngine';
@@ -17,6 +17,18 @@ export default function App() {
   const [input, setInput] = useState<ABGInput>(CLINICAL_PRESETS[1].input); // Start on CAD preset for immediate visual insight
   const [activePresetId, setActivePresetId] = useState<string | null>('cad');
   const [copied, setCopied] = useState(false);
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('gasolab_theme', next ? 'dark' : 'light');
+    } catch {
+      // Ignore storage write errors
+    }
+  };
 
   const [savedCases, setSavedCases] = useState<SavedCase[]>(() => {
     try {
@@ -116,21 +128,23 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Clean 3-zone Top Bar Contract */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-8">
           {/* Zone 1: Single-element brand wordmark */}
           <button
             type="button"
             onClick={() => setActiveTab('analyzer')}
-            className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            GasoLab
+            <img src="./favicon.svg" alt="" className="w-7 h-7" />
+            <span className="hidden sm:inline">GasoLab</span>
+            <span className="sr-only sm:hidden">GasoLab</span>
           </button>
 
           {/* Zone 2: Clean single-line text nav links */}
-          <nav className="flex items-center gap-5 sm:gap-7" aria-label="Navegação principal">
+          <nav className="order-last w-full justify-center sm:order-none sm:w-auto flex items-center gap-5 sm:gap-7" aria-label="Navegação principal">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -151,6 +165,15 @@ export default function App() {
           </nav>
 
           {/* Zone 3: Single primary action */}
+          <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={dark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            className="p-2 rounded-lg border border-slate-200 text-slate-600 hover:text-slate-900 cursor-pointer"
+          >
+            {dark ? <Sun className="w-4 h-4" aria-hidden="true" /> : <Moon className="w-4 h-4" aria-hidden="true" />}
+          </button>
           <button
             type="button"
             onClick={handleCopyReport}
@@ -169,6 +192,7 @@ export default function App() {
               </>
             )}
           </button>
+          </div>
         </div>
       </header>
 

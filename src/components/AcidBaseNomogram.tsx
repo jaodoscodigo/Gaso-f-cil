@@ -230,8 +230,8 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
             y={PAD.top}
             width={PLOT_W}
             height={PLOT_H}
-            fill="#F8FAFC"
-            stroke="#CBD5E1"
+            fill="var(--color-slate-50)"
+            stroke="var(--color-slate-300)"
             strokeWidth={1}
           />
 
@@ -243,7 +243,7 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
                 y1={PAD.top}
                 x2={xScale(t)}
                 y2={PAD.top + PLOT_H}
-                stroke={t === 40 ? '#CBD5E1' : '#E2E8F0'}
+                stroke={t === 40 ? 'var(--color-slate-300)' : 'var(--color-slate-200)'}
                 strokeDasharray={t === 40 ? '4 4' : undefined}
                 strokeWidth={1}
               />
@@ -265,7 +265,7 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
                 y1={yScale(t)}
                 x2={PAD.left + PLOT_W}
                 y2={yScale(t)}
-                stroke={t === 24 ? '#CBD5E1' : '#E2E8F0'}
+                stroke={t === 24 ? 'var(--color-slate-300)' : 'var(--color-slate-200)'}
                 strokeDasharray={t === 24 ? '4 4' : undefined}
                 strokeWidth={1}
               />
@@ -321,7 +321,7 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
                 <path
                   d={line.d}
                   fill="none"
-                  stroke={line.isMid ? '#0F172A' : line.isBoundary ? '#475569' : '#94A3B8'}
+                  stroke={line.isMid ? 'var(--color-slate-900)' : line.isBoundary ? 'var(--color-slate-600)' : 'var(--color-slate-400)'}
                   strokeWidth={line.isMid ? 1.2 : 0.85}
                   strokeDasharray={line.isBoundary ? '3 3' : undefined}
                   opacity={line.isMid ? 0.6 : line.isBoundary ? 0.55 : 0.4}
@@ -347,7 +347,7 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
                 y1={PAD.top}
                 x2={hoverCoord.x}
                 y2={PAD.top + PLOT_H}
-                stroke="#64748B"
+                stroke="var(--color-slate-500)"
                 strokeWidth={0.75}
                 strokeDasharray="2 2"
               />
@@ -356,7 +356,7 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
                 y1={hoverCoord.y}
                 x2={PAD.left + PLOT_W}
                 y2={hoverCoord.y}
-                stroke="#64748B"
+                stroke="var(--color-slate-500)"
                 strokeWidth={0.75}
                 strokeDasharray="2 2"
               />
@@ -386,7 +386,7 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
           />
 
           <circle cx={markerX} cy={markerY} r={10} fill={markerColor} opacity={0.18} />
-          <circle cx={markerX} cy={markerY} r={5.5} fill={markerColor} stroke="#FFFFFF" strokeWidth={2} />
+          <circle cx={markerX} cy={markerY} r={5.5} fill={markerColor} stroke="var(--color-white)" strokeWidth={2} />
 
           {/* Axis labels */}
           <text
