@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './', // caminhos relativos: funciona no GitHub Pages (/Gaso-f-cil/)
     plugins: [
       react(),
       tailwindcss(),
