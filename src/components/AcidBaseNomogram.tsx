@@ -153,11 +153,10 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
   );
 
   const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const scaleX = WIDTH / rect.width;
-    const scaleY = HEIGHT / rect.height;
-    const mx = (e.clientX - rect.left) * scaleX;
-    const my = (e.clientY - rect.top) * scaleY;
+    // Converte a posição do mouse para o viewBox, considerando as margens que o SVG cria em telas largas
+    const matrix = e.currentTarget.getScreenCTM();
+    if (!matrix) return;
+    const { x: mx, y: my } = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
 
     if (mx < PAD.left || mx > WIDTH - PAD.right || my < PAD.top || my > HEIGHT - PAD.bottom) {
       setHoverCoord(null);
