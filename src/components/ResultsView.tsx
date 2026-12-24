@@ -12,6 +12,7 @@ interface ResultsViewProps {
   onLoadCase: (entry: SavedCase) => void;
   onDeleteCase: (id: string) => void;
   onOpenNomogram: () => void;
+  onPickPoint: (paco2: number, hco3: number) => void;
 }
 
 const fmt = (val: number, decimals = 1): string =>
@@ -44,6 +45,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
   onLoadCase,
   onDeleteCase,
   onOpenNomogram,
+  onPickPoint,
 }) => {
   return (
     <div className="flex-1 min-w-0 space-y-6">
@@ -334,7 +336,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
       )}
 
       {/* Compact Interactive Nomogram */}
-      <AcidBaseNomogram input={input} result={result} compact onExpand={onOpenNomogram} />
+      <AcidBaseNomogram input={input} result={result} compact onExpand={onOpenNomogram} onPick={onPickPoint} />
 
       {/* Serial Blood Gas History (localStorage) */}
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">

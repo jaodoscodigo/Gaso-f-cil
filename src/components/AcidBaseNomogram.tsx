@@ -6,6 +6,7 @@ interface AcidBaseNomogramProps {
   result: ABGInterpretation;
   compact?: boolean;
   onExpand?: () => void;
+  onPick?: (paco2: number, hco3: number) => void;
 }
 
 const WIDTH = 680;
@@ -30,6 +31,7 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
   result,
   compact = false,
   onExpand,
+  onPick,
 }) => {
   const [hoverCoord, setHoverCoord] = useState<{ paco2: number; hco3: number; ph: number; x: number; y: number } | null>(null);
   const [showIsoPh, setShowIsoPh] = useState(true);
@@ -152,21 +154,36 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
     []
   );
 
-  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+  const readCoord = (e: React.MouseEvent<SVGSVGElement>) => {
     // Converte a posição do mouse para o viewBox, considerando as margens que o SVG cria em telas largas
     const matrix = e.currentTarget.getScreenCTM();
-    if (!matrix) return;
+    if (!matrix) return null;
     const { x: mx, y: my } = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
 
     if (mx < PAD.left || mx > WIDTH - PAD.right || my < PAD.top || my > HEIGHT - PAD.bottom) {
-      setHoverCoord(null);
-      return;
+      return null;
     }
 
     const paco2 = X_MIN + ((mx - PAD.left) / PLOT_W) * (X_MAX - X_MIN);
     const hco3 = Y_MIN + ((PAD.top + PLOT_H - my) / PLOT_H) * (Y_MAX - Y_MIN);
     const ph = 6.1 + Math.log10(Math.max(0.5, hco3) / (0.03 * Math.max(1, paco2)));
-    setHoverCoord({ paco2, hco3, ph, x: mx, y: my });
+    return { paco2, hco3, ph, x: mx, y: my };
+  };
+
+  const pick = (e: React.MouseEvent<SVGSVGElement>) => {
+    const c = readCoord(e);
+    if (c) onPick?.(Math.round(c.paco2), Math.round(c.hco3 * 2) / 2);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (e.pointerType === 'touch' || e.button !== 0) return; // no toque, vale o onClick (não trava a rolagem)
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pick(e);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    setHoverCoord(readCoord(e));
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) pick(e);
   };
 
   const markerX = xScale(input.paco2);
@@ -220,8 +237,10 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
           className="w-full h-auto max-h-[540px] cursor-crosshair select-none"
           role="img"
           aria-label="Nomograma ácido-base mostrando a posição atual de PaCO2 e HCO3"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={() => setHoverCoord(null)}
+          onClick={pick}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={() => setHoverCoord(null)}
         >
           {/* Plot background */}
           <rect
@@ -425,7 +444,7 @@ export const AcidBaseNomogram: React.FC<AcidBaseNomogramProps> = ({
               {hoverCoord.ph.toFixed(2)}
             </span>
           ) : (
-            <span className="font-sans">Passe o cursor sobre o gráfico para inspecionar coordenadas</span>
+            <span className="font-sans">Clique ou arraste no gráfico para mover o ponto</span>
           )}
         </div>
       </div>

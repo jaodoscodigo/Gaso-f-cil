@@ -58,6 +58,12 @@ export default function App() {
     setActivePresetId(null);
   };
 
+  // Ponto movido no nomograma: o pH é recalculado (Henderson-Hasselbalch) para manter a amostra coerente
+  const handlePickPoint = (paco2: number, hco3: number) => {
+    const ph = Math.round((6.1 + Math.log10(hco3 / (0.03 * paco2))) * 100) / 100;
+    handleInputChange({ ...input, paco2, hco3, ph, be: null });
+  };
+
   const handleSelectPreset = (id: string, next: ABGInput) => {
     setInput(next);
     setActivePresetId(id);
@@ -215,6 +221,7 @@ export default function App() {
               onLoadCase={handleLoadCase}
               onDeleteCase={handleDeleteCase}
               onOpenNomogram={() => setActiveTab('nomogram')}
+              onPickPoint={handlePickPoint}
             />
           </div>
         )}
@@ -238,7 +245,7 @@ export default function App() {
                   pelas bandas de compensação e pelas linhas iso-pH de Henderson-Hasselbalch.
                 </p>
               </div>
-              <AcidBaseNomogram input={input} result={result} />
+              <AcidBaseNomogram input={input} result={result} onPick={handlePickPoint} />
               <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
                 <h2 className="text-sm font-semibold text-slate-900 mb-3">
                   Guia Rápido de Leitura do Mapa
