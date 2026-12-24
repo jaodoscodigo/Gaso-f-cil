@@ -693,7 +693,7 @@ export function interpretABG(input: ABGInput): ABGInterpretation {
 
 export function generateClinicalReportText(input: ABGInput, result: ABGInterpretation): string {
   const lines: string[] = [
-    '=== LAUDO ESTRUTURADO — GASOMETRIA ARTERIAL (GasoLab) ===',
+    '=== LAUDO ESTRUTURADO — GASOMETRIA ARTERIAL (GasEasy) ===',
     `pH: ${fmt(input.ph, 2)} | PaCO2: ${fmt(input.paco2)} mmHg | HCO3-: ${fmt(input.hco3)} mEq/L | BE: ${
       input.be !== null ? fmt(input.be) : '—'
     }`,

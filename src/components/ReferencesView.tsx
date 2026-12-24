@@ -53,7 +53,7 @@ export const ReferencesView: React.FC = () => {
           Embasamento Técnico e Referências
         </h1>
         <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-          Todas as equações e critérios diagnósticos adotados pelo GasoLab derivam de diretrizes internacionais e
+          Todas as equações e critérios diagnósticos adotados pelo GasEasy derivam de diretrizes internacionais e
           consensos nacionais amplamente validados em Medicina Intensiva, Pneumologia e Nefrologia.
         </p>
       </div>

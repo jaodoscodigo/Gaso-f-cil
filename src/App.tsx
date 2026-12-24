@@ -139,8 +139,8 @@ export default function App() {
             className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <img src="./favicon.svg" alt="" className="w-7 h-7" />
-            <span className="hidden sm:inline">GasoLab</span>
-            <span className="sr-only sm:hidden">GasoLab</span>
+            <span className="hidden sm:inline">GasEasy</span>
+            <span className="sr-only sm:hidden">GasEasy</span>
           </button>
 
           {/* Zone 2: Clean single-line text nav links */}
@@ -267,7 +267,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white mt-auto">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
           <p className="max-w-3xl leading-relaxed">
-            GasoLab é uma ferramenta educacional e de apoio à interpretação técnica da gasometria arterial. Os
+            GasEasy é uma ferramenta educacional e de apoio à interpretação técnica da gasometria arterial. Os
             cálculos não substituem o julgamento médico nem a correlação com o quadro clínico completo do paciente.
           </p>
           <div className="whitespace-nowrap shrink-0 text-slate-400">
