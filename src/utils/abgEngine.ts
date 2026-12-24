@@ -151,6 +151,10 @@ export function interpretABG(input: ABGInput): ABGInterpretation {
   }
 
   // Apply Compensation Rules
+  if (primaryDisorder === 'indeterminate') {
+    compensationMessage =
+      'Não foi possível definir o distúrbio primário: o pH não combina com PaCO₂ e HCO₃⁻. Confira os valores digitados e a coleta.';
+  }
   if (primaryDisorder === 'metabolic_acidosis') {
     compensationName = 'Fórmula de Winter';
     compensationFormula = 'PaCO₂ esperada = (1,5 × HCO₃⁻) + 8 ± 2';
@@ -555,11 +559,17 @@ export function interpretABG(input: ABGInput): ABGInterpretation {
       summary:
         compensationStatus === 'compensated'
           ? 'Compensação esperada adequada'
+          : primaryDisorder === 'indeterminate'
+          ? 'Não avaliável'
+          : primaryDisorder === 'mixed_normal_ph'
+          ? 'Distúrbio misto'
           : compensationStatus === 'na'
           ? 'Sem compensação necessária'
           : 'Distúrbio secundário identificado',
       tone:
-        compensationStatus === 'compensated' || compensationStatus === 'na'
+        primaryDisorder === 'indeterminate' || primaryDisorder === 'mixed_normal_ph'
+          ? 'warning'
+          : compensationStatus === 'compensated' || compensationStatus === 'na'
           ? 'normal'
           : compensationStatus === 'uncompensated_acid'
           ? 'acid'

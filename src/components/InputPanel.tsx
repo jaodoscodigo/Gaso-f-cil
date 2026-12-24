@@ -25,6 +25,29 @@ interface NumberFieldProps {
   isAbnormal?: boolean;
 }
 
+// Guarda o texto enquanto a pessoa digita, para o campo poder ficar vazio antes do novo valor
+const NumInput: React.FC<
+  Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'onBlur'> & {
+    value: number;
+    onValue: (val: number) => void;
+  }
+> = ({ value, onValue, ...props }) => {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <input
+      {...props}
+      type="number"
+      value={draft ?? (Number.isNaN(value) ? '' : value)}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        const parsed = parseFloat(e.target.value);
+        if (!Number.isNaN(parsed)) onValue(parsed);
+      }}
+      onBlur={() => setDraft(null)}
+    />
+  );
+};
+
 const NumberField: React.FC<NumberFieldProps> = ({
   id,
   label,
@@ -62,19 +85,13 @@ const NumberField: React.FC<NumberFieldProps> = ({
             className="flex-1 h-1.5 bg-slate-200 rounded-lg cursor-pointer"
           />
         )}
-        <input
+        <NumInput
           id={id}
-          type="number"
           min={min}
           max={max}
           step={step}
-          value={Number.isNaN(value) ? '' : value}
-          onChange={(e) => {
-            const parsed = parseFloat(e.target.value);
-            if (!Number.isNaN(parsed)) {
-              onChange(parsed);
-            }
-          }}
+          value={value}
+          onValue={onChange}
           className={`font-mono tabular-nums text-sm font-medium text-right rounded-lg border px-2.5 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-colors ${
             withSlider ? 'w-[78px]' : 'w-full text-left'
           } ${isAbnormal ? 'border-amber-400 text-slate-950' : 'border-slate-200 text-slate-900'}`}
@@ -261,17 +278,13 @@ export const InputPanel: React.FC<InputPanelProps> = ({
               <label htmlFor="input-age" className="text-[11px] font-medium text-slate-700 block">
                 Idade (anos)
               </label>
-              <input
+              <NumInput
                 id="input-age"
-                type="number"
                 min={0}
                 max={120}
                 step={1}
                 value={input.age}
-                onChange={(e) => {
-                  const val = parseFloat(e.target.value);
-                  if (!Number.isNaN(val)) update('age', val);
-                }}
+                onValue={(val) => update('age', val)}
                 className="w-full font-mono tabular-nums text-xs font-medium rounded-lg border border-slate-200 px-2.5 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
               />
             </div>
@@ -279,17 +292,13 @@ export const InputPanel: React.FC<InputPanelProps> = ({
               <label htmlFor="input-patm" className="text-[11px] font-medium text-slate-700 block">
                 Patm (mmHg)
               </label>
-              <input
+              <NumInput
                 id="input-patm"
-                type="number"
                 min={400}
                 max={800}
                 step={5}
                 value={input.patm}
-                onChange={(e) => {
-                  const val = parseFloat(e.target.value);
-                  if (!Number.isNaN(val)) update('patm', val);
-                }}
+                onValue={(val) => update('patm', val)}
                 className="w-full font-mono tabular-nums text-xs font-medium rounded-lg border border-slate-200 px-2.5 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
               />
             </div>

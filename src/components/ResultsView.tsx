@@ -170,6 +170,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
               ? `▲ Oculto (bruto ${fmt(result.agMeasured ?? 0)})`
               : result.agStatus === 'high'
               ? '▲ Elevado (> 12)'
+              : result.agStatus === 'low'
+              ? '▼ Reduzido (< 8)'
               : '● Normal (8–12)'}
           </div>
         </div>
